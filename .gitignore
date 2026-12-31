@@ -1,0 +1,3 @@
+# Perfis e tarefas nunca entram no repositório público
+*.json
+*.zip
