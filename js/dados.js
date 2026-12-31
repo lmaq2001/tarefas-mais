@@ -1,7 +1,7 @@
 // Perfis e tarefas. Cada perfil é um documento no mesmo formato do Tarefas+ de computador, guardado neste
 // navegador e, quando há conta conectada, em um arquivo próprio no Google Drive da pessoa.
 import { AVATARES, LISTAS } from "./configuracoes.js";
-import { agoraLocal, dataValida, inicioDoPeriodo } from "./datas.js";
+import { agoraLocal, dataValida, fimDoPeriodo, inicioDoPeriodo } from "./datas.js";
 import { prioridade } from "./calculos.js";
 
 // ---------- Navegador (com reserva em memória, para janelas que bloqueiam o armazenamento) ----------
@@ -145,6 +145,11 @@ export class Perfil {
     const t = this.achar(id); if (!t) return;
     const antes = { lista: t.lista, periodo: t.periodo, prazo: t.prazo ?? null }, novo = { ...antes, ...mudancas };
     if (Object.keys(antes).every((k) => antes[k] === novo[k])) return;
+    // Horário marcado no calendário do computador: a do dia acompanha a data; as outras perdem o horário se saírem do período.
+    if (t.agenda && (antes.lista !== novo.lista || antes.periodo !== novo.periodo)) {
+      const dentro = t.agenda.dia >= novo.periodo && t.agenda.dia <= fimDoPeriodo(novo.lista, novo.periodo);
+      mudancas = { ...mudancas, agenda: novo.lista === "dia" ? { ...t.agenda, dia: novo.periodo } : dentro ? t.agenda : null };
+    }
     this.alterar(id, { ...mudancas, historico: [...(t.historico || []), { ...antes, ate: hoje }] });
   }
   passar(id, hoje) {

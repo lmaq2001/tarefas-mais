@@ -1,5 +1,5 @@
 // Faz o app abrir sem internet. Com internet, usa sempre a versão mais nova. Nunca guarda nada do Google.
-const CAIXA = "tplus-web-beta3";
+const CAIXA = "tplus-web-beta4";
 const ARQUIVOS = ["./", "privacidade.html", "manifest.webmanifest", "css/estilo.css",
   "icones/avatares.png", "icones/cheio-180.png", "icones/cheio-512.png", "icones/logo-192.png", "icones/logo-32.png",
   ...["app", "calculos", "configuracoes", "dados", "datas", "google", "sincronia", "tela_alerta", "tela_edicao", "tela_entrada", "tela_listas", "tela_painel", "tela_relatorios", "ui"].map((n) => `js/${n}.js`)];

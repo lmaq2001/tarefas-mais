@@ -4,7 +4,7 @@
 // Não é uma senha: este código pode ficar visível na página.
 export const CLIENTE_GOOGLE = "";
 
-export const VERSAO = "web beta3";
+export const VERSAO = "web beta4";
 export const MARCA = "Tarefas+";
 
 // ===== O QUE VOCÊ PODE MUDAR =====
